@@ -1,3 +1,10 @@
+## [1.25.3](https://github.com/basevoley/volleyball-score-tracker/compare/v1.25.2...v1.25.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* set number of substitutions to 8 ([05ae1f2](https://github.com/basevoley/volleyball-score-tracker/commit/05ae1f203845d22313792c257a94fd9ad536b121))
+
 ## [1.25.2](https://github.com/basevoley/volleyball-score-tracker/compare/v1.25.1...v1.25.2) (2026-10-29)
 
 
