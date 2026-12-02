@@ -6,6 +6,7 @@ import ConfirmationDialog from '../../shared/components/ConfirmationDialog';
 import type { TeamKey, MatchDetails } from '../../types';
 import type { useMatchManager } from '../../hooks/useMatchManager';
 import { POINT_COLOR, POINT_COLOR_HOVER } from './pointColors';
+import { MAX_TIMEOUTS_PER_SET, MAX_SUBSTITUTIONS_PER_SET } from '../../domain/match/constants';
 
 type MatchManager = ReturnType<typeof useMatchManager>;
 
@@ -217,6 +218,8 @@ function ScoreBoard({
     const isPossession = rally.possession === teamKey;
     const isServing = currentServer === teamKey;
     const contrastColor = getContrastColor(color);
+    const timeoutsUsed = timeouts?.[teamKey] || 0;
+    const substitutionsUsed = substitutions?.[teamKey] || 0;
 
     return (
       <Card
@@ -393,12 +396,12 @@ function ScoreBoard({
           {renderPointControls(teamKey)}
         </CardContent>
         <CardActions sx={{ pt: 2, justifyContent: 'space-evenly' }}>
-          <Tooltip title={`Tiempo Muerto (${timeouts?.[teamKey] || 0}/2)`}>
+          <Tooltip title={`Tiempo Muerto (${timeoutsUsed}/${MAX_TIMEOUTS_PER_SET})`}>
             <span>
-              <Badge badgeContent={`${timeouts?.[teamKey] || 0}/2`} invisible={!isInProgress} color={((timeouts?.[teamKey] || 0) >= 2) ? 'error' : 'primary'}>
+              <Badge badgeContent={`${timeoutsUsed}/${MAX_TIMEOUTS_PER_SET}`} invisible={!isInProgress} color={(timeoutsUsed >= MAX_TIMEOUTS_PER_SET) ? 'error' : 'primary'}>
                 <IconButton
                   onClick={() => requestConfirm('timeout', teamKey)}
-                  disabled={!isInProgress || (timeouts?.[teamKey] || 0) >= 2 || rally.stage !== 'start'}
+                  disabled={!isInProgress || timeoutsUsed >= MAX_TIMEOUTS_PER_SET || rally.stage !== 'start'}
                   sx={{
                     backgroundColor: 'rgba(255, 152, 0, 0.9)',
                     // color: 'rgba(255, 152, 0, 0.9)',
@@ -421,12 +424,12 @@ function ScoreBoard({
             </span>
           </Tooltip>
 
-          <Tooltip title={`Cambio (${substitutions?.[teamKey] || 0}/8)`}>
+          <Tooltip title={`Cambio (${substitutionsUsed}/${MAX_SUBSTITUTIONS_PER_SET})`}>
             <span>
-              <Badge badgeContent={`${substitutions?.[teamKey] || 0}/8`} invisible={!isInProgress} color={((substitutions?.[teamKey] || 0) >= 8) ? 'error' : 'primary'}>
+              <Badge badgeContent={`${substitutionsUsed}/${MAX_SUBSTITUTIONS_PER_SET}`} invisible={!isInProgress} color={(substitutionsUsed >= MAX_SUBSTITUTIONS_PER_SET) ? 'error' : 'primary'}>
                 <IconButton
                   onClick={() => requestConfirm('substitution', teamKey)}
-                  disabled={!isInProgress || (substitutions?.[teamKey] || 0) >= 8 || rally.stage !== 'start'}
+                  disabled={!isInProgress || substitutionsUsed >= MAX_SUBSTITUTIONS_PER_SET || rally.stage !== 'start'}
                   sx={{
                     backgroundColor: 'rgba(76, 175, 80, 0.9)',
                     color: 'white',
