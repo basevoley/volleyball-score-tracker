@@ -421,12 +421,12 @@ function ScoreBoard({
             </span>
           </Tooltip>
 
-          <Tooltip title={`Cambio (${substitutions?.[teamKey] || 0}/6)`}>
+          <Tooltip title={`Cambio (${substitutions?.[teamKey] || 0}/8)`}>
             <span>
-              <Badge badgeContent={`${substitutions?.[teamKey] || 0}/6`} invisible={!isInProgress} color={((substitutions?.[teamKey] || 0) >= 6) ? 'error' : 'primary'}>
+              <Badge badgeContent={`${substitutions?.[teamKey] || 0}/8`} invisible={!isInProgress} color={((substitutions?.[teamKey] || 0) >= 8) ? 'error' : 'primary'}>
                 <IconButton
                   onClick={() => requestConfirm('substitution', teamKey)}
-                  disabled={!isInProgress || (substitutions?.[teamKey] || 0) >= 6 || rally.stage !== 'start'}
+                  disabled={!isInProgress || (substitutions?.[teamKey] || 0) >= 8 || rally.stage !== 'start'}
                   sx={{
                     backgroundColor: 'rgba(76, 175, 80, 0.9)',
                     color: 'white',
