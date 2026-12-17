@@ -232,12 +232,16 @@ export interface ThemeTokens {
   animation?: string; // base transition duration  default: 0.5s
 }
 
+// Seasonal look of the overlay. 'auto' follows the calendar (the overlay decides), 'on'/'off' force it.
+export type SeasonMode = 'auto' | 'on' | 'off';
+
 // OverlaySetup — static broadcaster identity, sent once at handshake and on explicit save from Ajustes.
 export interface OverlaySetup {
   socialMedia: { channels: SocialChannel[] };
   sponsors: { imageUrls: string[]; displayTime: number };
   subscribe: { logoUrl: string; callToActionText: string; buttonColor: string };
   theme: ThemeTokens;
+  season?: { mode: SeasonMode }; // missing = 'auto'
 }
 
 // ── Automation / sequences ───────────────────────────────────────────────────

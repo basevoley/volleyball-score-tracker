@@ -115,6 +115,12 @@ On a scored point the operator can trigger a **celebration**: an animated text a
 - **Orchestration**: `CelebrationController` (framework-free) handles events, the dialog and emission; `EffectsProvider` wires it to React and to the socket (`triggerEffect`, payload `EffectPayload` with `durationMs`).
 - **Automation interplay**: sequences flagged `waitForCelebration` (`SET_END`, `MATCH_END`) are held by `createSequenceDispatcher` until `CelebrationGate` releases their event, i.e. until the dialog is resolved and the celebration has played (`CELEBRATION_DURATION_MS` + exit margin). Undo/reset cancels pending waits. The gate is keyed by the event object, so it is independent of listener order.
 
+### Seasonal look (`overlaySetup.season`)
+
+The overlay can show a Christmas look (Dec 1 – Jan 6 by the overlay device's date). The operator switch is Settings → "Temporada" (`SeasonSection`): `auto | on | off`, stored as `overlaySetup.season = { mode }` (missing = `auto`). The spectator page ignores it (date only).
+
+The overlay's Christmas palette only replaces theme tokens the operator has **not** customised, so the tracker must not send default values as if they were customisations. `src/domain/theme/defaultTheme.ts` holds `DEFAULT_COLORS`/`DEFAULT_FONT` (must equal the overlay's `theme.css`; a test compares them when `../scoreboard-overlay` exists) and `stripDefaultTheme`, used by `AppearanceSection.handleSave` and by `normalizeOverlaySetup` (`sessionStorage.ts`, applied when the saved setup or a session is restored).
+
 ### Socket broadcast (`src/services/socket/useBroadcast.ts`)
 
 Emitted events (celebrations go out separately as `triggerEffect` from `EffectsProvider`): `matchData` (on match domain events, includes `ComputedTeamStats` with effectiveness percentages and a `matchEvent` notification), `updateConfig` (on config changes), `matchDetails` (on details changes), `handshake-response` (full state sync on connect).

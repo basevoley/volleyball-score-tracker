@@ -15,6 +15,7 @@ import { AppProviders } from './providers';
 import { useMatchContext } from '../contexts/MatchContext';
 import { useConfig } from '../contexts/ConfigContext';
 import { useSession } from '../services/session/useSession';
+import { normalizeOverlaySetup } from '../services/session/sessionStorage';
 import { useBroadcast } from '../services/socket/useBroadcast';
 import { useImagePreloader } from '../hooks/useImagePreloader';
 import type { MatchData, MatchDetails, RuntimeConfig, OverlaySetup } from '../types';
@@ -95,7 +96,7 @@ function AppContent({ overlayUrl }: { overlayUrl: string }) {
   const handleRestoreSession = () => {
     restoreSession({ matchData: savedSession!.matchData, matchDetails: savedSession!.matchDetails });
     setConfig(savedSession!.runtimeConfig);
-    setOverlaySetup(savedSession!.overlaySetup);
+    setOverlaySetup(normalizeOverlaySetup(savedSession!.overlaySetup));
     clearSavedSession();
     setActiveTab(savedSession!.matchData?.matchPhase === 'in-progress' ? 1 : 0);
     setSessionKey(k => k + 1);
