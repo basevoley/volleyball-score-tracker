@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>FVCM - Competiciones</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+	<link rel="stylesheet" href="css/vintage.css" type="text/css" />
+	<style type="text/css">
+		.frm h4 {
+			margin: 5px auto;
+		}
+		
+		.frm table{
+			text-align: center;
+			padding-left: 50px;
+		}
+		#content {
+			width: auto;
+		}
+	</style>
+	<script type="text/javascript">
+		window.onload=function(){
+			document.getElementById("tipoCom1").click();
+		}
+		function cambiar(unvalor){
+			if(unvalor==1){
+				document.getElementById("competicion2").setAttribute("disabled",true);
+				document.getElementById("competicion2").style.opacity="0.5";
+				document.getElementById("competicion").removeAttribute("disabled");
+				document.getElementById("competicion").style.opacity="1";
+				document.getElementById("tipoCom1").click();
+			} else {
+				document.getElementById("competicion").setAttribute("disabled",true);
+				document.getElementById("competicion").style.opacity="0.5";
+				document.getElementById("competicion2").removeAttribute("disabled");
+				document.getElementById("competicion2").style.opacity="1";
+				document.getElementById("tipoCom2").click();
+			}
+		}
+	</script>
+</head>
+
+<body>
+
+<div id="page">
+	<div id="header">
+		<div id="header">
+<p style="text-align: center;"><a href="/"><img class="alignnone size-medium wp-image-702" alt="Noticia curso2" src="/wp-content/uploads/bg2.jpg" width="850" height="200" /></a></p>
+		<div id="headerimg"></div>
+		</div>
+	</div>
+	<div id="content">
+		<h3 class="subtitle-b">Selecciona una Competici&oacute;n</h3>
+		
+		<div>
+				
+			<form method="post" action="/Competiciones/php/mostrar-competicion.php">
+				<table class="frm">
+					<tbody>
+						<tr>
+							<td>				
+								<div onclick="cambiar(1)" style="cursor:pointer">
+									<h4><input type="radio" id="tipoCom1" name="tipoCom" value="1">Fases de grupos</h4>
+									<select id="competicion" name="competicion" size="1" style="min-width:425px;opacity:1;"><option value = 196>Segunda División Femenina - Grupo A</option><option value = 210>Segunda División Femenina - Grupo B</option><option value = 212>Segunda División Masculina</option><option value = 158>Liga Regional Júnior Femenina</option><option value = 209>Liga Regional Júnior Masculina</option><option value = 197>Liga Regional Juvenil Femenina - Grupo A1 </option><option value = 211>Liga Regional Juvenil Femenina - Grupo A2 </option><option value = 155>Liga Regional Juvenil Femenina - Grupo B</option><option value = 156>Liga Regional Juvenil Femenina - Grupo C</option><option value = 194>Liga Regional Juvenil Femenina - Grupo D</option><option value = 157>Liga Regional Juvenil Masculina </option><option value = 162>Liga Regional Cadete Femenina - Grupo A</option><option value = 164>Liga Regional Infantil Femenina - Grupo A (Sector Asociado)</option><option value = 198>Liga Regional Cadete Femenina - Grupo B</option><option value = 200>Liga Regional Infantil Femenina - Grupo B (Sector Asociado)</option><option value = 167>Liga Interprovincial Cadete Masculina - Grupo A </option><option value = 213>Liga Interprovincial Cadete Masculina - Grupo B </option><option value = 206>Liga Interprovincial Infantil Masculina - Grupo A</option><option value = 214>Liga Interprovincial Infantil Masculina - Grupo B </option></select>								</div>
+							</td>
+							<td rowspan="2">
+							<table><tr><td><strong>Mostrar : </strong></td></tr>
+							<tr><td>
+								<label><input type="radio" name="mostrar" value="c" checked="on"/>Calendario </label>
+							</td></tr>
+							<tr><td>
+								<label><input type="radio" name="mostrar" value="r" />Resultados</label>
+							</td></tr>
+									<tr><td class="boton"><input type="submit" name="enviar" value="Aceptar"/></td></tr></table>							</td>
+						</tr>
+						<tr>
+							<td>
+								<div onclick="cambiar(2)" style="cursor:pointer">
+									<h4><input type="radio" id="tipoCom2" name="tipoCom" value="2">Fases finales</h4>
+									<select id="competicion2" name="competicion2" size="1" style="min-width:425px;opacity:1;"><option>No existen fases finales activas en este momento</option></select>								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</form>
+		</div>
+
+		
+		<h3 class="subtitle-b">Intranet clubes</h3>
+		<p style="font-size: 13px"><a href="./club/intro.php" target="_blank">Acceso introducción de resultados</a></p>
+		<p style="font-size: 13px"><a href="/wp-content/uploads/Manual-intranet-para-resultados-FVCM.pdf" target="_blank">Guía introducción resultados</a></p>
+	</div>
+	<!--<div id="rightcolumn">
+		<div class="menu-right">
+			<h2>Ayuda</h2>
+			<p>Selecciona una competici&oacute;n en el men&uacute; desplegable y la informaci&oacute;n de la misma a mostrar: calendarios o resultados.</p>
+			<p>Pulsa <strong>Aceptar</strong> para finalizar.</p>
+		</div>
+	</div>-->
+</div>
+<p style="z-index:9999;background-color:#FFFFFF;position:fixed;bottom:0;width:100%;text-align:center">fvcm.es Copyright © 2023 · <a href="/politica-de-privacidad-para-web">Política de Privacidad</a> · <a href="/aviso-legal">Aviso Legal</a></p>	
+</body>
+</html>
