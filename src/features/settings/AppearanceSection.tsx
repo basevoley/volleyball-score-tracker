@@ -3,15 +3,7 @@ import { Box, Typography, TextField, Button, Select, MenuItem, Divider } from '@
 import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import { useConfig } from '../../contexts/ConfigContext';
 import type { ThemeColors } from '../../types';
-
-const DEFAULT_COLORS: Required<ThemeColors> = {
-    background: '#34495e',
-    text:       '#ecf0f1',
-    secondary:  '#bdc3c7',
-    primary:    '#3498db',
-    accent:     '#f1c40f',
-    serving:    '#2ecc71',
-};
+import { DEFAULT_COLORS, DEFAULT_FONT, stripDefaultTheme } from '../../domain/theme/defaultTheme';
 
 const COLOR_LABELS: Record<keyof Required<ThemeColors>, string> = {
     background: 'Fondo de paneles',
@@ -21,8 +13,6 @@ const COLOR_LABELS: Record<keyof Required<ThemeColors>, string> = {
     accent:     'Realce (nombres, sets)',
     serving:    'Indicador de saque',
 };
-
-const DEFAULT_FONT = 'Arial, sans-serif';
 
 const AVAILABLE_FONTS: { label: string; value: string }[] = [
     { label: 'Arial',           value: 'Arial, sans-serif' },
@@ -65,7 +55,8 @@ export const AppearanceSection = () => {
     const handleSave = () => {
         setOverlaySetup(prev => ({
             ...prev,
-            theme: { ...prev.theme, colors: draft, font: draftFont },
+            // Only real customisations are saved, so the overlay can apply its seasonal palette to the rest.
+            theme: stripDefaultTheme({ ...prev.theme, colors: draft, font: draftFont }),
         }));
     };
 

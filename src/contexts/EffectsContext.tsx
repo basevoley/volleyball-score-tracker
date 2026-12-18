@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import { useMatchContext } from './MatchContext';
 import { usePreferences } from './PreferencesContext';
+import { useConfig } from './ConfigContext';
+import { isChristmasActive } from '../domain/season/season';
+import { withSeasonalTexts } from '../domain/effects/seasonalTexts';
 import { useSocket } from '../services/socket/SocketContext';
 import { CelebrationGate } from '../domain/effects/celebrationGate';
 import { CelebrationController, type CelebrationDeps } from '../domain/effects/celebrationController';
@@ -20,6 +23,7 @@ let dialogKeySeed = 0;
 export const EffectsProvider = ({ children }: { children: React.ReactNode }) => {
     const { matchManager, matchDetails, addMatchEventListener } = useMatchContext();
     const { effectPreferences } = usePreferences();
+    const { overlaySetup } = useConfig();
     const { socket } = useSocket();
     const history = matchManager.match.history;
     const [dialog, setDialog] = useState<{ spec: DialogSpec; key: number } | null>(null);
@@ -27,7 +31,8 @@ export const EffectsProvider = ({ children }: { children: React.ReactNode }) => 
 
     const buildDeps = (): CelebrationDeps => ({
         gate,
-        getPreferences: () => effectPreferences,
+        // The date is read when a point is scored, so the season's texts appear and disappear by themselves
+        getPreferences: () => withSeasonalTexts(effectPreferences, isChristmasActive(overlaySetup.season?.mode)),
         getTeamName: team => matchDetails.teams[team],
         emit: payload => socket?.emit('triggerEffect', payload),
         onDialogChange: spec => setDialog(spec && { spec, key: ++dialogKeySeed }),

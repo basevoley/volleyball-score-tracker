@@ -8,6 +8,7 @@ import { SponsorsSection } from './SponsorsSection';
 import { AppearanceSection } from './AppearanceSection';
 import { SubscribeSection } from './SubscribeSection';
 import { EffectsSection } from './EffectsSection';
+import { SeasonSection } from './SeasonSection';
 import { OVERLAY_CUSTOMIZATIONS_ENABLED } from '../../config'
 
 const Settings = () => {
@@ -46,6 +47,15 @@ const Settings = () => {
                     </AccordionSummary>
                     <AccordionDetails>
                         <EffectsSection />
+                    </AccordionDetails>
+                </Accordion>
+
+                <Accordion sx={{ mt: 1, boxShadow: 'none', border: '1px solid #e0e0e0' }}>
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                        <Typography variant="h6">Temporada</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                        <SeasonSection />
                     </AccordionDetails>
                 </Accordion>
 

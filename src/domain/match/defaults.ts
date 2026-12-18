@@ -90,4 +90,5 @@ export const initialOverlaySetup: OverlaySetup = {
         buttonColor: '#ff0000',
     },
     theme: {},
+    season: { mode: 'auto' },
 };

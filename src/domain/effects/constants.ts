@@ -9,6 +9,14 @@ export const DIALOG_TIMEOUT_MS = 5000;
 // Upper bound for an automation waiting on a celebration, whatever happens to the dialog
 export const GATE_SAFETY_TIMEOUT_MS = DIALOG_TIMEOUT_MS + CELEBRATION_DURATION_MS + CELEBRATION_EXIT_MARGIN_MS + 1000;
 
+// Christmas effects: offered in the picker and drawn by "random" only in season (see seasonalTexts.ts)
+export const SEASONAL_TEXT_EFFECTS: { id: TextEffectId; label: string }[] = [
+    { id: 'sleigh', label: 'Trineo' },
+    { id: 'ornament', label: 'Bolas' },
+    { id: 'snowball', label: 'Bola de nieve' },
+    { id: 'gift', label: 'Regalo' },
+];
+
 export const TEXT_EFFECTS: { id: TextEffectId; label: string }[] = [
     { id: 'superman', label: 'Superman' },
     { id: 'explosion', label: 'Explosión circular' },

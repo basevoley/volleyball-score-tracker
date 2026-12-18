@@ -1,5 +1,6 @@
 import { describe, test, expect } from 'vitest';
-import { migrate } from '../sessionStorage';
+import { migrate, normalizeOverlaySetup } from '../sessionStorage';
+import { DEFAULT_COLORS, DEFAULT_FONT } from '../../../domain/theme/defaultTheme';
 
 // ── V1 fixture helpers ─────────────────────────────────────────────────────────
 
@@ -322,5 +323,22 @@ describe('migrate — v1 → v2', () => {
         const broken: Record<string, unknown> = { version: 1, config: {} };
         const result = migrate(broken, 1);
         expect(result).toBeNull();
+    });
+});
+
+describe('normalizeOverlaySetup', () => {
+    test('drops theme tokens that equal the defaults (older versions saved them all)', () => {
+        const out = normalizeOverlaySetup({
+            theme: { colors: { ...DEFAULT_COLORS, accent: '#123456' }, font: DEFAULT_FONT },
+        });
+        expect(out.theme).toEqual({ colors: { accent: '#123456' } });
+    });
+
+    test('gives a setup without a season the default (auto) one', () => {
+        expect(normalizeOverlaySetup({}).season).toEqual({ mode: 'auto' });
+    });
+
+    test('keeps a saved season mode', () => {
+        expect(normalizeOverlaySetup({ season: { mode: 'off' } }).season).toEqual({ mode: 'off' });
     });
 });

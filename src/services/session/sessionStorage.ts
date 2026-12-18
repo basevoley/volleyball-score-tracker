@@ -45,6 +45,7 @@
 
 import type { RuntimeConfig, OverlaySetup, SocialChannel, MatchData, MatchDetails } from '../../types';
 import { initialOverlaySetup } from '../../domain/match/defaults';
+import { stripDefaultTheme } from '../../domain/theme/defaultTheme';
 
 export const STORAGE_KEY = 'vb_tracker_session';
 export const CURRENT_VERSION = 4;
@@ -261,20 +262,25 @@ export const saveOverlaySetup = (setup: OverlaySetup): void => {
     } catch { /* storage unavailable or quota exceeded */ }
 };
 
-// Returns saved setup merged over initialOverlaySetup so any new fields
-// added in future versions always get their defaults without a migration.
+// Merges a stored setup over initialOverlaySetup so any new fields added in future versions always
+// get their defaults without a migration. The theme is reduced to what the operator really
+// customised: older versions saved every token, which would stop the overlay's seasonal palette
+// from ever applying.
+export const normalizeOverlaySetup = (parsed: Partial<OverlaySetup>): OverlaySetup => ({
+    ...initialOverlaySetup,
+    ...parsed,
+    subscribe: { ...initialOverlaySetup.subscribe, ...parsed.subscribe },
+    sponsors: { ...initialOverlaySetup.sponsors, ...parsed.sponsors },
+    socialMedia: { ...initialOverlaySetup.socialMedia, ...parsed.socialMedia },
+    theme: stripDefaultTheme(parsed.theme),
+    season: { ...initialOverlaySetup.season, ...parsed.season } as OverlaySetup['season'],
+});
+
 export const loadOverlaySetup = (): OverlaySetup | null => {
     try {
         const raw = localStorage.getItem(OVERLAY_SETUP_KEY);
         if (!raw) return null;
-        const parsed = JSON.parse(raw) as Partial<OverlaySetup>;
-        return {
-            ...initialOverlaySetup,
-            ...parsed,
-            subscribe: { ...initialOverlaySetup.subscribe, ...parsed.subscribe },
-            sponsors: { ...initialOverlaySetup.sponsors, ...parsed.sponsors },
-            socialMedia: { ...initialOverlaySetup.socialMedia, ...parsed.socialMedia },
-        };
+        return normalizeOverlaySetup(JSON.parse(raw) as Partial<OverlaySetup>);
     } catch {
         return null;
     }
