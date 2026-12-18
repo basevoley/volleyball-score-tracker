@@ -1,3 +1,10 @@
+# [1.26.0](https://github.com/basevoley/volleyball-score-tracker/compare/v1.25.3...v1.26.0) (2026-12-18)
+
+
+### Features
+
+* season switch and Christmas texts/effects ([#9](https://github.com/basevoley/volleyball-score-tracker/issues/9)) ([46952fd](https://github.com/basevoley/volleyball-score-tracker/commit/46952fd169fe4c93a42a69a1b74b44de137ef2fd))
+
 ## [1.25.3](https://github.com/basevoley/volleyball-score-tracker/compare/v1.25.2...v1.25.3) (2026-12-02)
 
 
