@@ -7,7 +7,10 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import { v4 as uuid } from 'uuid';
 import { usePreferences } from '../../contexts/PreferencesContext';
 import { useMatchContext } from '../../contexts/MatchContext';
-import { TEXT_EFFECTS } from '../../domain/effects/constants';
+import { useConfig } from '../../contexts/ConfigContext';
+import { isChristmasActive } from '../../domain/season/season';
+import { SEASONAL_TEXT_ENTRIES } from '../../domain/effects/seasonalTexts';
+import { TEXT_EFFECTS, SEASONAL_TEXT_EFFECTS } from '../../domain/effects/constants';
 import { defaultEffectPreferences } from '../../domain/effects/preferences';
 import ConfirmationDialog from '../../shared/components/ConfirmationDialog';
 import { SettingRow, moveDown, moveUp } from './SettingRow';
@@ -23,6 +26,8 @@ const nativeSelect = { select: { native: true } } as const;
 
 export const EffectsSection = () => {
     const { effectPreferences: prefs, setEffectPreferences } = usePreferences();
+    const { overlaySetup } = useConfig();
+    const seasonActive = isChristmasActive(overlaySetup.season?.mode);
     const { matchDetails } = useMatchContext();
     const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
@@ -137,6 +142,13 @@ export const EffectsSection = () => {
                         >
                             <option value="random">Efecto aleatorio</option>
                             {TEXT_EFFECTS.map(effect => <option key={effect.id} value={effect.id}>{effect.label}</option>)}
+                            {SEASONAL_TEXT_EFFECTS.filter(effect => seasonActive || entry.effect === effect.id).length > 0 && (
+                                <optgroup label="Navidad">
+                                    {SEASONAL_TEXT_EFFECTS
+                                        .filter(effect => seasonActive || entry.effect === effect.id)
+                                        .map(effect => <option key={effect.id} value={effect.id}>{effect.label}</option>)}
+                                </optgroup>
+                            )}
                         </TextField>
                     </Box>
 
@@ -154,6 +166,11 @@ export const EffectsSection = () => {
                     </Box>
                 </Box>
             ))}
+            {seasonActive && prefs.texts.length > 0 && (
+                <Typography variant="caption" color="text.secondary">
+                    🎄 Textos de temporada, añadidos automáticamente: {SEASONAL_TEXT_ENTRIES.map(t => t.text).join(' · ')}
+                </Typography>
+            )}
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                 <Button
                     size="small"

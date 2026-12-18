@@ -46,8 +46,10 @@ export const planPointEffects = (
     const textMode: EffectMode = hasTexts ? prefs.text.mode : 'off';
     const crowdMode = prefs.crowd.mode;
 
+    const randomPool = [...TEXT_EFFECTS.map(e => e.id), ...(prefs.extraEffects ?? [])];
+
     const resolveEffect = (choice: CelebrationTextEntry['effect']): TextEffectId =>
-        choice === 'random' ? TEXT_EFFECTS[Math.floor(rng() * TEXT_EFFECTS.length)].id : choice;
+        choice === 'random' ? randomPool[Math.floor(rng() * randomPool.length)] : choice;
 
     const textPart = (entry: CelebrationTextEntry): Celebration['text'] => ({
         content: prefs.appendTeamName ? `${entry.text} ${teamName}` : entry.text,

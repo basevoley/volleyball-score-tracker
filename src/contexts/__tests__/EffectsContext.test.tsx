@@ -11,6 +11,7 @@ const emit = vi.fn();
 let preferences: EffectPreferences;
 
 vi.mock('../PreferencesContext', () => ({ usePreferences: () => ({ effectPreferences: preferences }) }));
+vi.mock('../ConfigContext', () => ({ useConfig: () => ({ overlaySetup: { season: { mode: 'off' } } }) }));
 vi.mock('../../services/socket/SocketContext', () => ({ useSocket: () => ({ socket: { emit } }) }));
 
 const fullyAutomatic = (): EffectPreferences => ({

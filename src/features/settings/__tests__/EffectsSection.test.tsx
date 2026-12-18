@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { useEffect, useState } from 'react';
 import { EffectsSection } from '../EffectsSection';
 import { defaultEffectPreferences } from '../../../domain/effects/preferences';
+import { SEASONAL_TEXT_ENTRIES } from '../../../domain/effects/seasonalTexts';
 import type { EffectPreferences } from '../../../types';
 
 let current: EffectPreferences;
@@ -10,6 +11,10 @@ const setSpy = vi.fn();
 
 vi.mock('../../../contexts/PreferencesContext', () => ({
     usePreferences: () => ({ effectPreferences: current, setEffectPreferences: setSpy }),
+}));
+let seasonMode: 'on' | 'off' = 'off';
+vi.mock('../../../contexts/ConfigContext', () => ({
+    useConfig: () => ({ overlaySetup: { season: { mode: seasonMode } } }),
 }));
 vi.mock('../../../contexts/MatchContext', () => ({
     useMatchContext: () => ({ matchDetails: { teams: { teamA: 'Alfa', teamB: 'Beta' } } }),
@@ -31,6 +36,7 @@ describe('EffectsSection', () => {
     beforeEach(() => {
         // One text keeps the row-level tests simple; the defaults have their own test below
         current = { ...defaultEffectPreferences(), texts: [{ id: 'default-puntazo', text: 'PUNTAZO!!!', effect: 'random' }] };
+        seasonMode = 'off';
         setSpy.mockReset();
         setSpy.mockImplementation((next: EffectPreferences) => { current = next; rerender(); });
     });
@@ -191,5 +197,15 @@ describe('EffectsSection', () => {
         render(<Harness />);
         expect(screen.getAllByRole('button', { name: 'Subir texto' })[0]).toBeDisabled();
         expect(screen.getAllByRole('button', { name: 'Bajar texto' })[1]).toBeDisabled();
+    });
+
+    it('lists the season texts only in season', () => {
+        const { unmount } = render(<Harness />);
+        expect(screen.queryByText(/Textos de temporada/)).toBeNull();
+        unmount();
+
+        seasonMode = 'on';
+        render(<Harness />);
+        expect(screen.getByText(/Textos de temporada/)).toHaveTextContent(SEASONAL_TEXT_ENTRIES[0].text);
     });
 });

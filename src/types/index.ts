@@ -291,7 +291,7 @@ export interface Sequence {
 // Which scorer's points are celebrated; 'none' switches the whole feature off
 export type EffectTarget = 'none' | 'teamA' | 'teamB' | 'both';
 export type EffectMode = 'off' | 'every-point' | 'manual';
-export type TextEffectId = 'superman' | 'explosion' | 'pop' | 'shooting' | 'glitch' | 'jumbotron' | 'slam' | 'laser' | 'sonic' | 'wave';
+export type TextEffectId = 'superman' | 'explosion' | 'pop' | 'shooting' | 'glitch' | 'jumbotron' | 'slam' | 'laser' | 'sonic' | 'wave' | 'sleigh' | 'ornament' | 'snowball' | 'gift';
 export type TextEffectChoice = TextEffectId | 'random';
 
 export interface CelebrationTextEntry {
@@ -306,6 +306,8 @@ export interface EffectPreferences {
   crowd: { mode: EffectMode };
   text: { mode: EffectMode };
   texts: CelebrationTextEntry[];
+  // Season-only effects that join the random pool. Derived (see withSeasonalTexts), never stored.
+  extraEffects?: TextEffectId[];
 }
 
 // What the overlay plays for one point: text and crowd are two parts of the same celebration

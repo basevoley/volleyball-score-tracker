@@ -1,10 +1,10 @@
 import type { CelebrationTextEntry, EffectMode, EffectPreferences, TextEffectChoice } from '../../types';
-import { TEXT_EFFECTS } from './constants';
+import { TEXT_EFFECTS, SEASONAL_TEXT_EFFECTS } from './constants';
 
 export const EFFECT_PREFERENCES_KEY = 'vb_effect_preferences';
 
 const MODES: EffectMode[] = ['off', 'every-point', 'manual'];
-const EFFECT_CHOICES: TextEffectChoice[] = ['random', ...TEXT_EFFECTS.map(e => e.id)];
+const EFFECT_CHOICES: TextEffectChoice[] = ['random', ...TEXT_EFFECTS.map(e => e.id), ...SEASONAL_TEXT_EFFECTS.map(e => e.id)];
 
 // Texts offered out of the box. The first one is also what an `every-point` text uses, so it stays
 // the generic one on a random effect; the rest are ready-made celebrations with their own effect.
