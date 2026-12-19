@@ -1,3 +1,10 @@
+# [1.27.0](https://github.com/basevoley/volleyball-score-tracker/compare/v1.26.0...v1.27.0) (2026-12-19)
+
+
+### Features
+
+* **automation:** give the pre-match sequence more clean-feed time ([#10](https://github.com/basevoley/volleyball-score-tracker/issues/10)) ([d96f2a6](https://github.com/basevoley/volleyball-score-tracker/commit/d96f2a617ce71bd312e8a3fbac5648aad57cb37b))
+
 # [1.26.0](https://github.com/basevoley/volleyball-score-tracker/compare/v1.25.3...v1.26.0) (2026-12-18)
 
 
