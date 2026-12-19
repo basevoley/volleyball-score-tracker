@@ -45,17 +45,32 @@ const ALL_PRESENTATION_PANELS: ConfigChange[] = [
 //   condition  - optional (ctx) => bool; step is skipped if false
 //   loopStart  - optional boolean; marks the step to jump back to at sequence end
 
+// --- Pre-match timings (ms) ---
+// Panels like sponsors / comparison / lineup cover the court, so they are kept short and separated
+// by "clean feed" gaps (only lower third + social media on) where the action is fully visible.
+const PRE_MATCH_TIMING = {
+    matchup: 30000,
+    sponsors: 30000,
+    subscribe: 10000,
+    comparison: 30000,
+    lowerThirdAfterComparison: 10000,
+    lineup: 30000,
+    cleanAfterSponsors: 60000,
+    cleanAfterComparison: 45000,
+    cleanAfterLineup: 60000,
+};
+
 export const PRE_MATCH_SEQUENCE: Sequence = {
     id: 'PRE_MATCH',
     label: 'Secuencia pre-partido',
-    description: 'Presenta el partido con matchup, lower third, redes sociales, patrocinadores, splash y opcionalmente comparación de equipos y listas de jugadores. Repite desde patrocinadores hasta que se inicia el partido o se detenga.',
+    description: 'Presenta el partido con matchup, lower third y redes sociales. Después repite en bucle: patrocinadores, splash de subscripción, y opcionalmente comparación de equipos y listas de jugadores, con tramos de imagen limpia entre bloques para ver la acción. Se detiene al iniciar el partido o manualmente.',
     trigger: { type: 'manual' },
-    resetOnStop: ['matchup', 'lowerThird', 'socialMedia', 'sponsors', 'teamComparison', 'lineup'],
+    resetOnStop: ['matchup', 'lowerThird', 'socialMedia', 'sponsors', 'teamComparison', 'lineup', 'subscribe'],
     steps: [
         {
             label: 'Mostrar presentación de partido',
             changes: [{ section: 'matchup', key: 'enabled', value: true }],
-            duration: 60000,
+            duration: PRE_MATCH_TIMING.matchup,
         },
         {
             label: 'Ocultar presentación de partido',
@@ -75,10 +90,11 @@ export const PRE_MATCH_SEQUENCE: Sequence = {
             ],
             duration: 12000,
         },
+        // ******************************************************* BUCLE: PATROCINADORES
         {
             label: 'Mostrar patrocinadores',
             changes: [{ section: 'sponsors', key: 'enabled', value: true }],
-            duration: 120000,
+            duration: PRE_MATCH_TIMING.sponsors,
             loopStart: true,
         },
         {
@@ -92,13 +108,18 @@ export const PRE_MATCH_SEQUENCE: Sequence = {
                 { section: 'subscribe', key: 'position', value: 'center' },
                 { section: 'subscribe', key: 'enabled', value: true }
             ],
-            duration: 15000,
+            duration: PRE_MATCH_TIMING.subscribe,
             condition: () => Math.random() >= 0.5,
         },
         {
             label: 'Ocultar splash de subscripción',
             changes: [{ section: 'subscribe', key: 'enabled', value: false }],
             duration: 2000,
+        },
+        {
+            label: 'Imagen limpia',
+            changes: [],
+            duration: PRE_MATCH_TIMING.cleanAfterSponsors,
         },
         // ******************************************************* BLOQUE COMPARACIÓN EQUIPOS
         {
@@ -107,7 +128,7 @@ export const PRE_MATCH_SEQUENCE: Sequence = {
                 { section: 'lowerThird', key: 'enabled', value: false },
                 { section: 'teamComparison', key: 'enabled', value: true },
             ],
-            duration: 40000,
+            duration: PRE_MATCH_TIMING.comparison,
             condition: ctx => ctx.hasStats,
         },
         {
@@ -116,38 +137,27 @@ export const PRE_MATCH_SEQUENCE: Sequence = {
                 { section: 'teamComparison', key: 'enabled', value: false },
                 { section: 'lowerThird', key: 'enabled', value: true },
             ],
-            duration: 10000,
+            duration: PRE_MATCH_TIMING.lowerThirdAfterComparison,
             condition: ctx => ctx.hasStats,
         },
-        // ******************************************************* BLOQUE COMPARACIÓN EQUIPOS
-        // ******************************************************* TRANSICION SI HAY COMPARACION Y JUGADORES
         {
-            label: 'Mostrar patrocinadores (2)',
-            changes: [{ section: 'sponsors', key: 'enabled', value: true }],
-            duration: 120000,
-            condition: ctx => ctx.hasStats && ctx.hasPlayers,
+            label: 'Imagen limpia',
+            changes: [],
+            duration: PRE_MATCH_TIMING.cleanAfterComparison,
+            condition: ctx => ctx.hasStats,
         },
-        {
-            label: 'Ocultar patrocinadores',
-            changes: [
-                { section: 'sponsors', key: 'enabled', value: false },
-            ],
-            duration: 2000,
-            condition: ctx => ctx.hasStats && ctx.hasPlayers,
-        },
-        // ******************************************************* TRANSICION SI HAY COMPARACION Y JUGADORES
         // ******************************************************* BLOQUE LISTADO JUGADORES
         {
             label: 'Configurar listado de jugadores',
             changes: [
                 { section: 'lowerThird', key: 'enabled', value: false },
                 { section: 'lineup', key: 'showStats', value: false }
-
             ],
             duration: 100,
             condition: ctx => ctx.hasPlayers,
         },
         {
+            // 1st step of the lineup reveal: header + team logos only, so the unfolding animation of the next step is visible
             label: 'Mostrar listado de jugadores',
             changes: [
                 { section: 'lineup', key: 'enabled', value: true },
@@ -156,20 +166,28 @@ export const PRE_MATCH_SEQUENCE: Sequence = {
             condition: ctx => ctx.hasPlayers,
         },
         {
+            // 2nd step of the lineup reveal: 'showStats' unfolds the player list (name inherited from the match stats component)
             label: 'Mostrar listado de jugadores',
             changes: [
                 { section: 'lineup', key: 'showStats', value: true }
-                ],
-            duration: 30000,
+            ],
+            duration: PRE_MATCH_TIMING.lineup,
             condition: ctx => ctx.hasPlayers,
         },
         {
             label: 'Ocultar listado de jugadores',
             changes: [
                 { section: 'lineup', key: 'showStats', value: false },
-                { section: 'lineup', key: 'enabled', value: false }
+                { section: 'lineup', key: 'enabled', value: false },
+                { section: 'lowerThird', key: 'enabled', value: true },
             ],
             duration: 1500,
+            condition: ctx => ctx.hasPlayers,
+        },
+        {
+            label: 'Imagen limpia',
+            changes: [],
+            duration: PRE_MATCH_TIMING.cleanAfterLineup,
             condition: ctx => ctx.hasPlayers,
         },
     ],
