@@ -24,19 +24,20 @@ import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import CustomCombobox from '../../shared/components/CustomCombobox';
 import { getBestBadge } from '../../shared/utils/badgeUtils';
 import MatchSelector from './MatchSelector';
+import FvcmMatchSelector from './FvcmMatchSelector';
 import RfevbMatchSelector from './RfevbMatchSelector';
 import EsvoleyMatchSelector from './EsvoleyMatchSelector';
 import LigasNacionalesMatchSelector from './LigasNacionalesMatchSelector';
 import { TeamColorSelector } from './TeamColorSelector';
 import TeamPlayerList from './EditablePlayerList';
 
-type ActiveSelector = 'fmv' | 'rfevb' | 'esvoley' | 'ligasNacionales' | null;
+type ActiveSelector = 'fmv' | 'fvcm' | 'rfevb' | 'esvoley' | 'ligasNacionales' | null;
 
 // The menu lists federations, not competition types — each entry opens that federation's own
 // popup, which owns any further competition-type selection internally (FMV already does this
 // with its "Tipo de competición" dropdown; the esvoley popup will grow the same kind of
 // selector once there's more than one esvoley-backed competition to choose from again).
-const SELECTOR_ORDER: NonNullable<ActiveSelector>[] = ['fmv', 'ligasNacionales', 'rfevb', 'esvoley'];
+const SELECTOR_ORDER: NonNullable<ActiveSelector>[] = ['fmv', 'fvcm', 'ligasNacionales', 'rfevb', 'esvoley'];
 
 function PreMatch() {
   const { matchDetails, setMatchDetails } = useMatchContext();
@@ -79,6 +80,19 @@ function PreMatch() {
     fmv: {
       label: 'FMV',
       icon: <Box component="img" src="fmv_icon.png" alt="FMV" sx={{ height: '20px' }} />,
+      visible: true,
+    },
+    fvcm: {
+      label: 'FVCM',
+      icon: (
+        <Box
+          component="img"
+          src="https://fvcm.es/wp-content/uploads/logo-fvcm-png-1.png"
+          alt="FVCM"
+          sx={{ height: '20px' }}
+          onError={(e: React.SyntheticEvent<HTMLImageElement>) => { e.currentTarget.style.display = 'none'; }}
+        />
+      ),
       visible: true,
     },
     ligasNacionales: {
@@ -331,6 +345,13 @@ function PreMatch() {
 
         {activeSelector === 'fmv' && (
           <MatchSelector
+            onSelectMatch={handleSelectMatch}
+            onClose={() => setActiveSelector(null)}
+          />
+        )}
+
+        {activeSelector === 'fvcm' && (
+          <FvcmMatchSelector
             onSelectMatch={handleSelectMatch}
             onClose={() => setActiveSelector(null)}
           />
