@@ -26,7 +26,7 @@ import { getBestBadge } from '../../shared/utils/badgeUtils';
 import MatchSelector from './MatchSelector';
 import RfevbMatchSelector from './RfevbMatchSelector';
 import EsvoleyMatchSelector from './EsvoleyMatchSelector';
-import LigasNacionalesMatchSelector from './LigasNacionalesMatchSelector';
+import EsvoleySelector from './EsvoleySelector';
 import { TeamColorSelector } from './TeamColorSelector';
 import TeamPlayerList from './EditablePlayerList';
 
@@ -34,8 +34,8 @@ type ActiveSelector = 'fmv' | 'rfevb' | 'esvoley' | 'ligasNacionales' | null;
 
 // The menu lists federations, not competition types — each entry opens that federation's own
 // popup, which owns any further competition-type selection internally (FMV already does this
-// with its "Tipo de competición" dropdown; the esvoley popup will grow the same kind of
-// selector once there's more than one esvoley-backed competition to choose from again).
+// with its "Tipo de competición" dropdown; the esvoley.es popup does the same, choosing
+// between Ligas Nacionales and each Copa de España).
 const SELECTOR_ORDER: NonNullable<ActiveSelector>[] = ['fmv', 'ligasNacionales', 'rfevb', 'esvoley'];
 
 function PreMatch() {
@@ -69,9 +69,9 @@ function PreMatch() {
   );
 
   // The menu shows federation name + logo only — never the competition type. `ligasNacionales`
-  // is currently esvoley's only competition-type popup, so it's what "esvoley.es" opens
-  // directly; once a second one exists, both should move behind an internal type selector in
-  // that popup instead of gaining their own top-level entries here.
+  // opens the esvoley.es popup (EsvoleySelector), whose "Tipo de competición" dropdown covers
+  // Ligas Nacionales and the Copas de España — new esvoley-backed types belong there, not as
+  // top-level entries here.
   //
   // visible: false keeps the component/route reachable in code (they'll be needed again once
   // their season is active) while removing them from the menu the user actually sees.
@@ -89,7 +89,7 @@ function PreMatch() {
     rfevb: {
       label: 'Campeonatos de España',
       icon: esvoleyIcon('RFEVB'),
-      visible: false, // out of season — revisit once Copa de España import is planned
+      visible: false, // out of season; Copas de España are now served by the esvoley.es popup
     },
     esvoley: {
       label: 'Liga Nacional 2ª División',
@@ -351,7 +351,7 @@ function PreMatch() {
         )}
 
         {activeSelector === 'ligasNacionales' && (
-          <LigasNacionalesMatchSelector
+          <EsvoleySelector
             onSelectMatch={handleSelectMatch}
             onClose={() => setActiveSelector(null)}
           />
