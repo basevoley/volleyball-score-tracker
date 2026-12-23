@@ -1,3 +1,10 @@
+# [1.28.0](https://github.com/basevoley/volleyball-score-tracker/compare/v1.27.0...v1.28.0) (2026-12-23)
+
+
+### Features
+
+* **pre-match:** import Copas de España from esvoley.es ([#11](https://github.com/basevoley/volleyball-score-tracker/issues/11)) ([8901611](https://github.com/basevoley/volleyball-score-tracker/commit/890161152ee402140207969e36c289c078fac260))
+
 # [1.27.0](https://github.com/basevoley/volleyball-score-tracker/compare/v1.26.0...v1.27.0) (2026-12-19)
 
 
