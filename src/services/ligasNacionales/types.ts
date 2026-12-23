@@ -26,6 +26,9 @@ export interface LigaMatch {
   time: string;
   venue: string;
   jornadaNumero: string;
+  // True while the fixture's teams are not known yet (e.g. "winner of group A") — such a match
+  // can't be loaded into the tracker. Absent/false for Fontventa matches, which always have teams.
+  teamsPending?: boolean;
 }
 
 // The calendar endpoint carries no result data; it comes from getPartidosByJornada (see
